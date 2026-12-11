@@ -1,0 +1,29 @@
+@media (max-width: 640px) {
+  .workReel { padding-block: 36px 27px; }
+  .workReelSpread {
+    grid-template: "heading" auto "film" auto "photo" auto / minmax(0, 1fr);
+    gap: 20px;
+    width: min(100%, 450px);
+  }
+  .workReel #workReelTitle { font-size: clamp(52px, 13.3vw, 78px); }
+  .workReelFilm {
+    width: min(100%, max(220px, 37svh));
+    justify-self: end;
+  }
+  .workReelPhoto { width: 91%; justify-self: start; }
+  .workReel figcaption { gap: 6px; min-height: 44px; font-size: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workReelLayer video { transition: opacity 400ms ease; }
+  .workReel.inScene #workReelTitle { animation: inkIn 950ms var(--ease-out) backwards; }
+  .workReel.inScene .workReelPhoto img { animation: reelPrintIn 1150ms var(--ease-out) 70ms backwards; }
+  .workReel.inScene .workReelFilm { animation: reelFilmIn 1000ms var(--ease-out) 120ms backwards; }
+}
+@keyframes reelPrintIn {
+  from { clip-path: inset(0 0 12%); opacity: .65; transform: translateY(10px); }
+  to { clip-path: inset(0); opacity: 1; transform: translateY(0); }
+}
+@keyframes reelFilmIn {
+  from { opacity: .6; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}

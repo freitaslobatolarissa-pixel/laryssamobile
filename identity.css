@@ -1,0 +1,26 @@
+@font-face{font-family:"Brown Sugar";src:url("assets/brown-sugar.woff") format("woff");font-display:swap}
+@font-face{font-family:"Abhaya Libre";src:url("assets/abhaya-libre.woff") format("woff");font-display:swap}
+@font-face{font-family:"Open Sauce";src:url("assets/open-sauce.woff") format("woff");font-display:swap}
+:root{--ink:#191919;--paper:#fbfaf8;--wine:#323232;--rule:#d4d2ce}
+body,.filters button,.mediaTools button,.transport button{font-family:"Open Sauce",Arial,sans-serif}
+header{background:#fff}.brand{display:grid;gap:0;text-align:center;font:20px/.78 "Brown Sugar",Georgia,serif;letter-spacing:.025em;text-transform:uppercase}
+header .brand .mark{font:inherit;letter-spacing:inherit;width:auto;height:auto;padding:0;border:none;display:block}.brand span+span{font-size:.91em}
+.hero{background:#171717;color:white}.hero .cover img,.hero .cover video{filter:none}
+.cover:after{background:linear-gradient(90deg,#171717,rgba(23,23,23,.86) 8%,rgba(23,23,23,.12) 49%,transparent 75%),linear-gradient(0deg,#12121270,transparent 45%)}
+.heroCopy h1{font-family:"Brown Sugar",Georgia,serif;font-size:clamp(77px,8.2vw,145px);letter-spacing:-.045em;text-transform:uppercase;line-height:.86}
+.heroCopy h1 em{font-style:normal;color:white}.kicker{color:#f4f4ef}
+.lead{font:26px/1.12 "Abhaya Libre",Georgia,serif;max-width:330px}
+.feature{background:#161616b8}.pill{background:#fafafa;color:#181818}.pill:hover{background:#e7e6e3}
+.label,.frame time,.frame figcaption i,.steps p{color:#545454}.frame figcaption{font-family:"Abhaya Libre",Georgia,serif}
+.profile{background:#ecebe8}.print,.lastFrames img{border-color:#fff}.profile .print{background:#fff}
+.contact{background:#161616}.contact .label,.contact em{color:#f6f6f4}
+h2,h3,footer span{font-family:"Abhaya Libre",Georgia,serif}h2{letter-spacing:-.05em}
+@media(max-width:760px){.cover:after{background:linear-gradient(0deg,#121212fa 0%,#151515b8 39%,#18181812 85%)}.heroCopy h1{font-size:clamp(68px,15.5vw,106px)}.lead{font-size:23px;max-width:280px}.feature{background:transparent}}
+.print[data-slot="3"]{--px:0%;--py:-8%;--angle:3deg;--sz:.94;z-index:0}
+/* The supplied portrait is inside a phone screenshot. Size the photograph's
+   window first, then fill the print, keeping both pieces of phone chrome out. */
+.portraitCrop{position:relative;width:100%;height:100%;overflow:hidden;container-type:size}
+.profile .portraitCrop img{position:absolute;left:50%;top:50%;width:max(100%,calc(100cqh * 590 / 870));height:auto;max-width:none;transform:translate(-50%,-48.1%)}
+.filters{flex-wrap:wrap;row-gap:0}
+@media(max-width:1050px){.galleryHead{align-items:start;flex-direction:column}.galleryHead .filters{gap:0 8px}.galleryHead .filters button:first-child{padding-left:6px}}
+@media(max-width:560px){.galleryHead{gap:9px}.galleryHead .filters{column-gap:4px}.galleryHead .filters button{min-height:38px}.collection{--film-width:min(72vw,32svh)}}

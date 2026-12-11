@@ -1,0 +1,22 @@
+/* Keep document scrolling on the viewport so anchor links and browser history
+   retain their native positions. The handle is only visible during navigation. */
+@media (forced-colors:none){
+ html{scrollbar-width:none}html::-webkit-scrollbar{display:none;width:0;height:0}
+}
+.scrollEdge{display:none}
+@media (forced-colors:none) and (hover:hover) and (pointer:fine) {
+ .scrollEdge{display:block;position:fixed;z-index:10;right:1px;top:5px;bottom:5px;width:11px;pointer-events:none}
+ .scrollHandle{position:absolute;inset:0 0 auto auto;width:11px;height:var(--handle-height);transform:translateY(var(--handle-y));background:none;border:none;padding:0;pointer-events:none;touch-action:none;cursor:grab;opacity:0;transition:opacity 200ms ease}
+ .scrollHandle:after{content:"";position:absolute;inset:0 3px;background:#767471c9;border:1px solid #f8f8f47d;border-radius:6px}
+ .scrollEdge.show .scrollHandle,.scrollHandle:focus-visible{pointer-events:auto;opacity:1}
+ .scrollEdge.dragging .scrollHandle{cursor:grabbing}
+}
+@media(prefers-reduced-motion:no-preference) {
+ @supports(animation-timeline:view()) {
+  .prints{animation:drift-album linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .contact .lastFrames{animation:drift-credits linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ }
+}
+@keyframes drift-album{from{translate:0 11px}to{translate:0 -9px}}
+@keyframes drift-credits{from{translate:0 12px}to{translate:0 -8px}}
+@media(forced-colors:active){html{scrollbar-width:auto}}

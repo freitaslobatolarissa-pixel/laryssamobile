@@ -1,0 +1,117 @@
+/* The poster and the live film share the same framing throughout the opening. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .cover {
+    animation: open-film-gate 1.92s cubic-bezier(.32,.72,0,1) backwards;
+  }
+
+  .hero .cover img,
+  .hero .cover video {
+    transform-origin: 63% 43%;
+    animation: frame-the-vows 2.475s var(--ease-out) backwards;
+  }
+
+  .heroCopy h1 span {
+    animation: lift-title 1.41s var(--ease-out) 90ms backwards;
+  }
+
+  .heroCopy h1 em {
+    animation: inscribe-title 1.56s cubic-bezier(.32,.72,0,1) 270ms backwards;
+  }
+
+  .heroCopy .kicker i {
+    transform-origin: left;
+    animation: draw-rule 0.93s var(--ease-out) backwards;
+  }
+
+  .heroCopy .lead { animation: settle-caption 0.99s var(--ease-out) 435ms backwards; }
+  .heroCopy .pill { animation: settle-caption 0.9s var(--ease-out) 562.5ms backwards; }
+  .hero .feature { animation: seat-credit 0.96s var(--ease-out) 645ms backwards; }
+  header .brand .mark { animation: set-monogram 1.08s var(--ease-out) backwards; }
+  header .brand span + span { animation: settle-caption 0.72s var(--ease-out) backwards; }
+
+  header .book,
+  .heroCopy .pill,
+  .hero .feature .play {
+    transition: transform .16s var(--ease-out), background-color .2s ease, color .2s ease;
+  }
+
+  .heroCopy .pill:active,
+  header .book:active,
+  .hero .feature:active .play { transform: scale(.96); }
+}
+
+/* An open gate already shows the wedding in the first frame. The final inset
+   extends past the image so it does not clip focus or leave a hairline. */
+@keyframes open-film-gate {
+  from { clip-path: inset(18% -1px 26% -1px); }
+  to   { clip-path: inset(-1px); }
+}
+
+@keyframes frame-the-vows {
+  from { transform: scale(1.095); }
+  to   { transform: none; }
+}
+
+@keyframes lift-title {
+  from {
+    clip-path: inset(0 -12% 92% -12%);
+    transform: translateY(.32em) rotate(1.5deg);
+  }
+  to {
+    clip-path: inset(-30% -12% -36% -12%);
+    transform: none;
+  }
+}
+
+@keyframes inscribe-title {
+  from {
+    clip-path: polygon(-20% -38%, 3% -38%, -17% 142%, -20% 142%);
+    transform: translateX(-.14em) rotate(-2deg);
+  }
+  to {
+    clip-path: polygon(-20% -38%, 144% -38%, 124% 142%, -20% 142%);
+    transform: none;
+  }
+}
+
+@keyframes draw-rule {
+  from { transform: scaleX(.12); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes settle-caption {
+  from { opacity: .12; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes seat-credit {
+  from { opacity: .15; transform: translateX(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes set-monogram {
+  from { transform: rotate(-12deg) scale(.94); }
+  to   { transform: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  header nav a:not(.book) {
+    background: linear-gradient(currentColor,currentColor) no-repeat left bottom / 0% 1px;
+    padding-block: 5px;
+    transition: background-size .2s var(--ease-out);
+  }
+  header nav a:not(.book):hover {
+    text-decoration: none;
+    background-size: 100% 1px;
+  }
+  header .book:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .hero .feature:hover .play {
+    background-color: #fff8e9;
+    color: var(--ink);
+    transform: scale(1.06);
+  }
+}

@@ -1,0 +1,105 @@
+.collection {
+  position: relative;
+}
+
+.filters {
+  position: relative;
+}
+
+.filters:has(.collectionMarker) button[aria-pressed] {
+  border-bottom-color: transparent;
+}
+
+.collectionMarker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  transform-origin: left center;
+  background: var(--wine);
+  pointer-events: none;
+}
+
+.collectionCut {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--paper);
+}
+
+.collectionCut > * {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.currentNumber {
+  display: inline-block;
+  min-width: 2ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.frame figcaption span {
+  position: relative;
+}
+
+.frame figcaption span::before {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 1px;
+  content: "";
+  background: var(--wine);
+  transform: translateX(-20px) scaleX(0);
+  transform-origin: left center;
+}
+
+.frame.isSelected figcaption span {
+  transform: translateX(20px);
+}
+
+.frame.isSelected figcaption span::before {
+  transform: translateX(-20px) scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collectionMarker {
+    transition: transform 460ms cubic-bezier(.32,.72,0,1);
+  }
+
+  .frame figcaption span,
+  .frame figcaption span::before {
+    transition: transform 460ms var(--ease-out);
+  }
+
+  .frameImage video {
+    transform: scale(1.025);
+    transition: opacity 510ms ease-out, transform 780ms var(--ease-out);
+  }
+
+  .frameImage video.ready {
+    transform: scale(1);
+  }
+
+  .transport button,
+  .mediaTools button {
+    transition: transform 140ms var(--ease-out), background-color 160ms ease;
+  }
+
+  .transport button:active,
+  .mediaTools button:active {
+    transform: scale(.95);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .transport button:hover {
+    background: #dfddcf;
+  }
+}

@@ -1,0 +1,83 @@
+/* The masthead and the opening form one viewport. On wide monitors the
+   film's crop is bounded by the height of the opening, not the browser width. */
+.hero.signature {
+  --masthead-height:78px;
+  --stage:calc(100vh - var(--masthead-height));
+  --stage:calc(100dvh - var(--masthead-height));
+  --edge:clamp(28px,6.8vw,185px);
+  height:var(--stage);
+  min-height:0;
+  background:#161616;
+  color:#fff;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+.signature .cover:not(.mediaExpanded) {
+  inset:0 0 0 auto; z-index:0;
+  width:min(82%,calc(var(--stage) * 1.78));
+  height:100%; overflow:hidden;
+  background:#151515;
+}
+.signature .cover:not(.mediaExpanded) > :is(img,video) {
+  width:100%;height:100%;object-fit:cover;object-position:50% 48%;
+}
+.signature .cover:not(.mediaExpanded)::after {
+  z-index:1;
+  background:linear-gradient(90deg,#161616 0%,rgba(22,22,22,.87) 12%,rgba(22,22,22,.52) 31%,rgba(22,22,22,.08) 62%,transparent 80%),
+             linear-gradient(0deg,rgba(15,14,13,.58),transparent 29%);
+}
+.signature .heroCopy {
+  z-index:2;position:relative;pointer-events:none;
+  width:min(51%,900px);max-width:none;margin:0 0 0 var(--edge);
+  padding:0;display:block;
+}
+.signature .heroCopy .pill {pointer-events:auto;}
+.signature .heroCopy .kicker {
+  color:#f0efec;font-size:clamp(11px,min(1vw,1.65vh),18px);
+  letter-spacing:.15em; margin:0;
+}
+.signature .heroCopy .kicker i{width:clamp(28px,3.7vw,72px)}
+.signature .heroCopy h1 {
+  color:white;font-size:clamp(67px,min(9.5vw,16vh),224px);
+  line-height:.83;margin:.245em 0 .25em;letter-spacing:-.045em;
+}
+.signature .heroCopy h1 em{color:inherit;margin-left:.22em}
+.signature .heroCopy .lead {
+  color:#fff;font-size:clamp(23px,min(2.35vw,4.2vh),48px);
+  line-height:1.08;letter-spacing:-.02em;margin:0 0 clamp(17px,3vh,36px);max-width:20ch;
+}
+.signature .heroCopy .pill{background:#fbfaf6;color:#151515;}
+.signature .feature{
+  z-index:3;bottom:clamp(14px,3.5vh,44px);right:clamp(16px,3.1vw,96px);left:auto;
+  color:#fff;
+}
+@media(min-aspect-ratio:23/10) and (min-width:900px){
+  .hero.signature{--edge:max(6.8vw,calc((100vw - var(--stage) * 2.85) / 2))}
+  .signature .cover:not(.mediaExpanded) {width:min(77%,calc(var(--stage) * 1.72))}
+  .signature .cover:not(.mediaExpanded)::after {
+    background:linear-gradient(90deg,#161616,rgba(22,22,22,.74) 17%,rgba(22,22,22,.22) 39%,transparent 68%),
+               linear-gradient(0deg,#1212128c,transparent 29%);
+  }
+}
+@media(max-width:760px) {
+  .hero.signature {--masthead-height:66px;--edge:6vw;align-items:flex-end;}
+  .signature .cover:not(.mediaExpanded) {inset:0;width:100%;}
+  .signature .cover:not(.mediaExpanded) > :is(img,video) {object-position:59% 43%;}
+  .signature .cover:not(.mediaExpanded)::after {
+    background:linear-gradient(0deg,#131313fa 0%,#171717d9 22%,#171717a8 39%,#1717173b 63%,#17171712 90%);
+  }
+  .signature .heroCopy {width:calc(100% - 2 * var(--edge));margin:0 var(--edge) clamp(74px,10vh,102px);}
+  .signature .heroCopy h1{font-size:clamp(64px,min(18.5vw,12.6vh),120px);margin:.21em 0 .18em}
+  .signature .heroCopy .lead{max-width:22ch;font-size:clamp(21px,5.3vw,30px);margin-bottom:16px}
+  .signature .feature{left:var(--edge);right:auto;bottom:clamp(12px,2.3vh,24px);min-height:42px;}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .hero.signature {align-items:center;--edge:5vw}
+  .signature .heroCopy{margin:0 0 0 var(--edge);width:57%}
+  .signature .heroCopy h1{font-size:clamp(42px,12.5vh,60px);margin:.18em 0}
+  .signature .heroCopy .lead{font-size:18px;margin:0 0 10px;max-width:28ch}
+  .signature .heroCopy .pill{font-size:12px;min-height:36px;padding:8px 17px}
+  .signature .feature{left:auto;right:3vw;bottom:10px}
+}

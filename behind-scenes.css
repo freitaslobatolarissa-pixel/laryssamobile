@@ -1,0 +1,93 @@
+.workReel {
+  --reel-edge: clamp(20px, 6vw, 96px);
+  background: #21211e;
+  color: #f7f5ed;
+  padding: clamp(36px, 5.8vw, 94px) var(--reel-edge);
+}
+.workReelSpread {
+  display: grid;
+  grid-template:
+    "heading film" auto
+    "photo   film" auto / minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: end;
+  align-content: center;
+  gap: clamp(24px, 3vw, 48px) clamp(26px, 5vw, 85px);
+  width: min(100%, 1130px, 127svh);
+  margin-inline: auto;
+}
+.workReel #workReelTitle {
+  grid-area: heading;
+  margin: 0;
+  font: 400 clamp(58px, 7.6vw, 116px)/.83 "Abhaya Libre", Georgia, serif;
+  letter-spacing: -.06em;
+  color: inherit;
+}
+.workReel figure { margin: 0; min-width: 0; }
+.workReelPhoto { grid-area: photo; }
+.workReelPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.workReelFilm { grid-area: film; }
+.workReelScreen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 464 / 848;
+  margin: 0;
+  background: #141412;
+  isolation: isolate;
+  overflow: hidden;
+}
+.workReelLayer, .workReelLayer > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.workReelLayer video { opacity: 0; }
+.workReelLayer video.ready { opacity: 1; }
+.workReel figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  gap: 10px;
+  font: 400 clamp(17px, 1.6vw, 23px)/1.1 "Abhaya Libre", Georgia, serif;
+  letter-spacing: -.012em;
+  color: #f5f3ec;
+}
+.workReelToggle:not([hidden]) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  min-width: 44px;
+  gap: 8px;
+  padding: 0 1px 0 6px;
+  border: 0;
+  background: transparent;
+  color: #e9e7e0;
+  font: 12px/1.2 "Open Sauce", Arial, sans-serif;
+  cursor: pointer;
+}
+.workReelToggle::before {
+  content: "";
+  box-sizing: border-box;
+  width: 8px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px;
+}
+.workReelToggle[data-state="paused"]::before {
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-left-color: currentColor;
+}
+.workReelToggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) {
+  .workReelToggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
